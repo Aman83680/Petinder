@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petinder - Find Your Pet Match</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-blur blur-1"></div>
+    <div class="bg-blur blur-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <span>Petinder</span>
+        </div>
+
+        <div class="nav-right">
+
+            <button id="themeToggle" class="icon-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button id="resetBtn" class="reset-btn">
+                Reset Matches
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="hero-text">
+            <h1>
+                Swipe. Match.
+                <span>Adopt.</span>
+            </h1>
+
+            <p>
+                Discover adorable pets and find your perfect companion.
+                Like your favorites and build your match collection.
+            </p>
+
+            <div class="hero-stats">
+
+                <div class="stat-card">
+                    <h2 id="matchCount">0</h2>
+                    <p>Matches</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="petCount">12</h2>
+                    <p>Pets</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Left Panel -->
+        <aside class="sidebar">
+
+            <div class="glass-card">
+
+                <h2>
+                    <i class="fa-solid fa-filter"></i>
+                    Categories
+                </h2>
+
+                <div class="filters">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-filter="dog">
+                        Dogs
+                    </button>
+
+                    <button class="filter-btn" data-filter="cat">
+                        Cats
+                    </button>
+
+                    <button class="filter-btn" data-filter="rabbit">
+                        Rabbits
+                    </button>
+
+                    <button class="filter-btn" data-filter="bird">
+                        Birds
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h2>
+                    <i class="fa-solid fa-heart"></i>
+                    Match History
+                </h2>
+
+                <div id="matchHistory" class="match-history">
+
+                    <div class="empty-state">
+                        No matches yet ❤️
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Swipe Area -->
+        <section class="swipe-section">
+
+            <div class="card-stack">
+
+                <div id="petCard" class="pet-card">
+
+                    <img id="petImage"
+                        src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=900"
+                        alt="Pet">
+
+                    <div class="card-overlay">
+
+                        <span id="petType" class="pet-type">
+                            Dog
+                        </span>
+
+                        <h2 id="petName">
+                            Bruno
+                        </h2>
+
+                        <p id="petInfo">
+                            2 years • Labrador • Delhi
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button id="passBtn" class="action-btn pass">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <button id="likeBtn" class="action-btn like">
+                    <i class="fa-solid fa-heart"></i>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Right Panel -->
+        <aside class="right-panel">
+
+            <div class="glass-card">
+
+                <h2>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Pet Details
+                </h2>
+
+                <div class="details">
+
+                    <div class="detail-item">
+                        <span>Name</span>
+                        <strong id="detailName">
+                            Bruno
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Age</span>
+                        <strong id="detailAge">
+                            2 Years
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Breed</span>
+                        <strong id="detailBreed">
+                            Labrador
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>Location</span>
+                        <strong id="detailLocation">
+                            Delhi
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h2>
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Quick Stats
+                </h2>
+
+                <div class="stats-box">
+
+                    <div class="mini-stat">
+                        <span>Total Pets</span>
+                        <strong>12</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>Liked</span>
+                        <strong id="likedStat">0</strong>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>Passed</span>
+                        <strong id="passedStat">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Match Popup -->
+    <div id="matchPopup" class="match-popup">
+
+        <div class="popup-content">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <h2>It's a Match!</h2>
+
+            <p>
+                Added to your favorites.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Petinder • Built with HTML, CSS & JavaScript
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
